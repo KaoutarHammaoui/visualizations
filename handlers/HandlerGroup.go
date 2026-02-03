@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 type Locations struct {
@@ -29,7 +30,9 @@ var (
 )
 
 func HandlerGroupe(w http.ResponseWriter, r *http.Request) {
-	idStr := r.URL.Query().Get("id")
+	idPath := r.URL.Path
+	idStr := strings.TrimPrefix(idPath, "/artist/")
+
 	if idStr == "" {
 		HandleError(w, http.StatusBadRequest, "ID du groupe manquant")
 		return
