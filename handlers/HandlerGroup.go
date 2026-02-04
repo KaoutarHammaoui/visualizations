@@ -30,8 +30,7 @@ var (
 )
 
 func HandlerGroupe(w http.ResponseWriter, r *http.Request) {
-	idPath := r.URL.Path
-	idStr := strings.TrimPrefix(idPath, "/artist/")
+	idStr := strings.TrimPrefix(r.URL.Path, "/artist/")
 
 	if idStr == "" {
 		HandleError(w, http.StatusBadRequest, "ID du groupe manquant")
@@ -100,12 +99,11 @@ func HandlerGroupe(w http.ResponseWriter, r *http.Request) {
 	relation, err := http.Get(data.Artist.Relations)
 	if err == nil {
 		defer relation.Body.Close()
-		var relData Relations
-		if err := json.NewDecoder(relation.Body).Decode(&relData); err != nil {
+		if err := json.NewDecoder(relation.Body).Decode(&relations); err != nil {
 			HandleError(w, http.StatusInternalServerError, "Erreur décodage des relations")
 			return
 		}
-		for loc, dates := range relData.DatesLocations {
+		for loc, dates := range relations.DatesLocations {
 			for _, d := range dates {
 				data.Relations = append(data.Relations, loc+" : "+d)
 			}
