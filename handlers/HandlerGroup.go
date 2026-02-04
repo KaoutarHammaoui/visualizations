@@ -23,12 +23,6 @@ type Relations struct {
 	DatesLocations map[string][]string `json:"datesLocations"`
 }
 
-var (
-	location  Locations
-	dates     Dates
-	relations Relations
-)
-
 func HandlerGroupe(w http.ResponseWriter, r *http.Request) {
 	idStr := strings.TrimPrefix(r.URL.Path, "/artist/")
 
@@ -49,6 +43,12 @@ func HandlerGroupe(w http.ResponseWriter, r *http.Request) {
 		ConcertDates []string
 		Relations    []string
 	}
+
+	var (
+	location  Locations
+	dates     Dates
+	relations Relations
+	)
 
 	found := false
 	for _, a := range artistes {
